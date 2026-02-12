@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Portfolio</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <meta name="description" content="Personal portfolio website: about me, projects, skills, services, and contact." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <!-- Ambient background -->
+    <div class="bg" aria-hidden="true">
+        <div class="mesh"></div>
+        <div class="grain"></div>
+        <div class="spot" id="spot"></div>
+    </div>
+
+    <div class="progress" aria-hidden="true">
+        <div class="progress__bar" id="progressBar"></div>
+    </div>
+
+    <header class="header" id="top">
+        <div class="container nav">
+            <a class="brand" href="#top" aria-label="Home">
+                <span class="brand__mark" aria-hidden="true"></span>
+                <span class="brand__text">
+                    <span class="brand__name">Germantė Budreckytė</span>
+                    <span class="brand__tag">Front-end • UI • Responsive</span>
+                </span>
+            </a>
+
+            <nav class="links" aria-label="Primary navigation">
+                <a href="#about">About</a>
+                <a href="#projects">Projects</a>
+                <a href="#skills">Skills</a>
+                <a href="#services">Services</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <div class="actions">
+                <button class="btn btn--ghost btn-theme" id="themeBtn" type="button" aria-label="Toggle theme">
+                    <span class="dot" aria-hidden="true"></span> Theme
+                </button>
+
+                <a class="btn btn--primary btn-work" href="#projects">
+                    View work
+                </a>
+
+                <button class="icon-btn btn-menu" id="menuBtn" type="button" aria-label="Open menu">
+                    ☰
+                </button>
+            </div>
+        </div>
+
+        <div class="mobile" id="mobileMenu" aria-hidden="true">
+            <a class="mobile__link" href="#about">About</a>
+            <a class="mobile__link" href="#projects">Projects</a>
+            <a class="mobile__link" href="#skills">Skills</a>
+            <a class="mobile__link" href="#services">Services</a>
+            <a class="mobile__link" href="#contact">Contact</a>
+            <a class="btn btn--primary mobile__cta" href="#projects">View work</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section class="hero">
+            <div class="container hero__grid">
+                <div class="hero__left reveal">
+                    <div class="pill-row">
+                        <span class="pill">Web projects for small businesses</span>
+                        <span class="pill pill--muted">HTML • CSS • JS</span>
+                    </div>
+
+                    <h1>
+                        I build clean and modern
+                        <span class="grad">front-end</span> websites.
+                    </h1>
+
+                    <p class="lead">
+                        I love clean structure, typography, and premium UI details.
+                        I create landing pages, small service websites, and portfolio pages — fully responsive and
+                        polished.
+                    </p>
+
+                    <div class="hero__cta">
+                        <a class="btn btn--primary" href="#contact">Contact me</a>
+                        <a class="btn btn--ghost" href="#projects">See projects</a>
+                        <a class="link" href="#about">A quick intro →</a>
+                    </div>
+
+                    <div class="stats">
+                        <div class="stat"><b>4</b><span>live projects</span></div>
+                        <div class="stat"><b>UI</b><span>accordion • modal • transitions</span></div>
+                        <div class="stat"><b>Mobile-first</b><span>responsive layout</span></div>
+                    </div>
+                </div>
+
+                <aside class="hero__right reveal" aria-label="Profile">
+                    <div class="profile">
+                        <div class="photo-wrap">
+                            <img class="photo" src="me.jpg" alt="My photo"
+                                onerror="this.style.display='none'; this.parentElement.classList.add('photo-fallback')" />
+                            <div class="photo-fallback-ui" aria-hidden="true">
+                                <div class="circle"></div>
+                                <div class="fallback-text"><b>me.jpg</b></div>
+                            </div>
+                        </div>
+
+                        <div class="profile__card">
+                            <div class="profile__top">
+                                <div>
+                                    <div class="title">Front-end / Web</div>
+                                    <div class="muted small">Vilnius • remote</div>
+                                </div>
+                                <span class="badge">Open to projects</span>
+                            </div>
+
+                            <div class="profile__line"></div>
+
+                            <div class="profile__grid">
+                                <div class="kv"><b>Style</b><span>clean, modern, premium</span></div>
+                                <div class="kv"><b>Focus</b><span>websites / UI</span></div>
+                                <div class="kv"><b>Deploy</b><span>GitHub Pages</span></div>
+                                <div class="kv"><b>Contact</b><span>email / Facebook</span></div>
+                            </div>
+
+                            <div class="profile__actions">
+                                <a class="btn btn--ghost btn--sm" href="#services">What I can do</a>
+                                <a class="btn btn--primary btn--sm" href="#contact">Message me</a>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+
+            <div class="container hero__marquee" aria-hidden="true">
+                <div class="marquee">
+                    <span>UI polish</span><i>•</i>
+                    <span>Responsive design</span><i>•</i>
+                    <span>Clean code</span><i>•</i>
+                    <span>Modern typography</span><i>•</i>
+                    <span>Fast delivery</span><i>•</i>
+                    <span>Netlify deploy</span><i>•</i>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="section" id="about">
+            <div class="container">
+                <div class="head reveal">
+                    <h2>About</h2>
+                    <p class="muted about-lead">
+                        I build modern, clean, premium-feel websites — with strong focus on structure, typography,
+                        and subtle interactions.
+                    </p>
+                </div>
+
+                <div class="about-stack">
+                    <!-- Direction -->
+                    <article class="card about-main reveal">
+                        <div class="kicker">Direction</div>
+                        <h3 class="about-title">Front-end / Web • Clean UI</h3>
+
+                        <p class="muted">
+                            My goal is to create calm, visually clean websites where the most important things are
+                            clear structure and refined details.
+                        </p>
+
+                        <div class="about-tags">
+                            <span class="tag">HTML</span>
+                            <span class="tag">CSS</span>
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">Responsive</span>
+                            <span class="tag">UI polish</span>
+                        </div>
+                    </article>
+
+                    <!-- Process -->
+                    <article class="card about-process reveal">
+                        <div class="kicker">Process</div>
+                        <h3>How a website is made</h3>
+
+                        <ol class="steps">
+                            <li class="step">
+                                <span class="step-n">01</span>
+                                <div class="step-b">
+                                    <b>Discovery</b>
+                                    <p class="muted">We quickly align on your niche, goals, and what the website should
+                                        achieve.</p>
+                                </div>
+                            </li>
+
+                            <li class="step">
+                                <span class="step-n">02</span>
+                                <div class="step-b">
+                                    <b>Structure & design</b>
+                                    <p class="muted">I prepare the layout, style, and first visual direction for review.
+                                    </p>
+                                </div>
+                            </li>
+
+                            <li class="step">
+                                <span class="step-n">03</span>
+                                <div class="step-b">
+                                    <b>Build & refine</b>
+                                    <p class="muted">I build the site, we review together, and refine the details.</p>
+                                </div>
+                            </li>
+
+                            <li class="step">
+                                <span class="step-n">04</span>
+                                <div class="step-b">
+                                    <b>Launch</b>
+                                    <p class="muted">I deploy it live (Netlify) — ready to use immediately.</p>
+                                </div>
+                            </li>
+                        </ol>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section class="section" id="projects">
+            <div class="container">
+                <div class="head head-row reveal">
+                    <div>
+                        <h2>Projects</h2>
+                        <p class="muted">Live demo + short highlights. “Preview” opens inside.</p>
+                    </div>
+
+                    <div class="filters">
+                        <button class="chip is-active" data-filter="all" type="button">All</button>
+                        <button class="chip" data-filter="landing" type="button">Landing</button>
+                        <button class="chip" data-filter="website" type="button">Website</button>
+                    </div>
+                </div>
+
+                <div class="projects" id="projectsGrid"></div>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section class="section" id="skills">
+            <div class="container">
+                <div class="head reveal">
+                    <h2>Skills</h2>
+                    <p class="muted">Short and practical — what I actually use.</p>
+                </div>
+
+                <div class="skills">
+                    <div class="skill card reveal">
+                        <h3>HTML / CSS</h3>
+                        <p class="muted">Semantic markup, responsive layout, grid/flex, modern typography.</p>
+                        <div class="bars">
+                            <div class="bar"><span>Layout</span><i style="--p:86%"></i></div>
+                            <div class="bar"><span>Typography</span><i style="--p:82%"></i></div>
+                            <div class="bar"><span>Responsive</span><i style="--p:88%"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="skill card reveal">
+                        <h3>JavaScript UI</h3>
+                        <p class="muted">Accordion, modal, sliders, filters, smooth interactions.</p>
+                        <div class="bars">
+                            <div class="bar"><span>DOM</span><i style="--p:78%"></i></div>
+                            <div class="bar"><span>UI logic</span><i style="--p:80%"></i></div>
+                            <div class="bar"><span>Polish</span><i style="--p:84%"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="skill card reveal">
+                        <h3>Deploy & workflow</h3>
+                        <p class="muted">Netlify deploy, fast iterations, clean files (HTML/CSS/JS).</p>
+                        <div class="tags">
+                            <span class="tag">Netlify</span>
+                            <span class="tag">GitHub (optional)</span>
+                            <span class="tag">Clean structure</span>
+                            <span class="tag">Fast edits</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section class="section" id="services">
+            <div class="container">
+                <div class="head reveal">
+                    <h2>Services</h2>
+                    <p class="muted"></p>
+                </div>
+
+                <div class="service-grid">
+                    <article class="card reveal">
+                        <div class="service-top">
+                            <h3>Landing page</h3>
+                            <span class="badge">1–3 days</span>
+                        </div>
+                        <ul class="list">
+                            <li>Hero + services + social proof + contact</li>
+                            <li>Clean design, mobile-first</li>
+                            <li>CTA and structure that convert</li>
+                        </ul>
+                    </article>
+
+                    <article class="card reveal">
+                        <div class="service-top">
+                            <h3>Portfolio / personal site</h3>
+                            <span class="badge">3–7 days</span>
+                        </div>
+                        <ul class="list">
+                            <li>Strong intro section (photo, direction)</li>
+                            <li>Project showcase + modal preview</li>
+                            <li>Contact, services, skills</li>
+                        </ul>
+                    </article>
+
+                    <article class="card reveal">
+                        <div class="service-top">
+                            <h3>Small business website</h3>
+                            <span class="badge">5–10 days</span>
+                        </div>
+                        <ul class="list">
+                            <li>2–5 pages (Home, About, Services...)</li>
+                            <li>Modern style + UI details</li>
+                            <li>Deploy to Netlify</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="section" id="contact">
+            <div class="container">
+                <div class="contact">
+                    <div class="card contact-card reveal">
+                        <h2>Contact</h2>
+                        <p class="muted">
+                            Message me with: your niche (e.g., beauty / photo / services), the sections you need, and
+                            your preferred style.
+                            You can also send 2–3 examples — I’ll create your version.
+                        </p>
+
+                        <div class="lines">
+                            <div><b>Email</b><span>budreckytegermante@gmail.com</span></div>
+                            <div><b>Facebook</b><span>Germantė Budreckytė</span></div>
+                            <div><b>Location</b><span>Vilnius / remote</span></div>
+                        </div>
+
+                        <div class="contact-actions">
+                            <a class="btn btn--primary" href="mailto:budreckytegermante@gmail.com">Send email</a>
+                            <a class="btn btn--ghost" href="#top">Back to top</a>
+                        </div>
+                    </div>
+
+                    <div class="card contact-side reveal">
+                        <div class="side-title">Quick links</div>
+                        <div class="side-links" id="quickLinks"></div>
+                        <div class="divider"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div class="container footer-row">
+                <div>© <span id="year"></span> Portfolio</div>
+                <div class="footer-links">
+                    <a href="#about">About</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Preview modal -->
+    <div class="modal" id="previewModal" role="dialog" aria-modal="true" aria-label="Project preview">
+        <div class="modal-card">
+            <div class="modal-head">
+                <div class="modal-title" id="modalTitle">Preview</div>
+                <div class="modal-actions">
+                    <a class="btn btn--ghost btn--sm" id="openLiveBtn" href="#" target="_blank" rel="noopener">Open
+                        live</a>
+                    <button class="icon-btn icon-btn--sm" id="closeModal" type="button" aria-label="Close">✕</button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <iframe id="previewFrame" title="Project preview"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
