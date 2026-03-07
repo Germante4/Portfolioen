@@ -285,9 +285,9 @@ if (projectsGrid) {
 // Fit preview thumbs
 // ==============================
 function fitThumbs() {
-  $$(".thumb-live").forEach((thumb) => {
+  document.querySelectorAll(".thumb-live").forEach((thumb) => {
     const width = thumb.clientWidth;
-    const scale = Math.max(0.14, Math.min(0.28, width / 1440));
+    const scale = Math.max(0.16, Math.min(0.30, width / 1440));
     thumb.style.setProperty("--scale", scale.toFixed(3));
   });
 }
